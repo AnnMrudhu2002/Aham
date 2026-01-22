@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aham | Vattavada Property Stay</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+<!-- BIG HERO HEADER -->
+<header class="hero-header">
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image:url('images/1000008760.png')"></div>
+      <div class="hero-slide" style="background-image:url('images/1000008766.png')"></div>
+      <div class="hero-slide" style="background-image:url('images/1000008761.png')"></div>
+    </div>
+  
+    <div class="hero-overlay"></div>
+  
+    <div class="hero-content">
+      <h1>AHAM</h1>
+      <p>Vattavada Property Stay</p>
+    </div>
+  </header>
+  
+
+
+<!-- STORY -->
+<section class="story">
+<h2>Our Story</h2>
+<p>
+Aham is not a destination, it is a pause. Hidden in the silent valleys of Vattavada,
+Aham was created for those who seek stillness, mist, and meaning.
+Wake up to clouds drifting past your window and nights lit by stars.
+</p>
+</section>
+
+
+<!-- GALLERY -->
+<section class="gallery">
+<h2>Moments at Aham</h2>
+<div class="gallery-grid">
+<img src="images/1000008763.png">
+<img src="images/1000008766.png">
+<img src="images/1000008767.png">
+<img src="images/1000008768.png">
+</div>
+</section>
+
+
+<!-- PACKAGES -->
+<section class="packages">
+<h2>Stay Packages</h2>
+<div class="package-cards">
+<div class="card">
+<h3>Weekend Escape</h3>
+<p>2 nights of calm, mountain views & home‑style food.</p>
+</div>
+<div class="card">
+<h3>Honeymoon Bliss</h3>
+<p>Private stay, candle dinner & misty mornings.</p>
+</div>
+<div class="card">
+<h3>Extended Stay</h3>
+<p>Slow living for artists, writers & dreamers.</p>
+</div>
+</div>
+</section>
+<!-- LOCATION & CONTACT -->
+<section class="location-contact-new">
+
+    <div class="map-box">
+      <iframe 
+        src="https://www.google.com/maps?q=Vattavada%20Munnar&output=embed"
+        loading="lazy">
+      </iframe>
+    </div>
+  
+    <div class="contact-box">
+      <h2>Find Aham</h2>
+      <p class="contact-desc">
+        Tucked away in the misty hills of Vattavada,  
+        Aham welcomes you to slow down and breathe.
+      </p>
+  
+      <a href="tel:+918075435334" class="contact-item">
+        📞 <span>+91 80754 35334</span>
+      </a>
+  
+      <a href="https://wa.me/918075435334" target="_blank" class="contact-item">
+        💬 <span>Chat on WhatsApp</span>
+      </a>
+  
+      <a href="https://www.instagram.com/60_days_aham" target="_blank" class="contact-item">
+        📸 <span>@60_days_aham</span>
+      </a>
+    </div>
+  
+  </section>
+  
+  ...
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/918075435334" target="_blank" class="whatsapp-float">💬</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <img id="lightbox-img">
+</div>
+
+<script>
+/* SLIDESHOW (your existing code) */
+let slides = document.querySelectorAll('.hero-slide');
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+}, 4000);
+
+/* PARALLAX SCROLL */
+window.addEventListener("scroll", () => {
+    const scrolled = window.pageYOffset;
+    document.querySelectorAll(".hero-slide").forEach(slide => {
+        slide.style.transform = `scale(1.05) translateY(${scrolled * 0.15}px)`;
+    });
+});
+
+/* AUTO DAY / NIGHT */
+(function () {
+    const hour = new Date().getHours();
+    document.body.classList.add(hour >= 6 && hour < 18 ? "day-mode" : "night-mode");
+})();
+
+/* CINEMATIC REVEAL */
+const reveals = document.querySelectorAll(".gallery-grid img, .card");
+
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, { threshold: 0.15 });
+
+reveals.forEach(el => {
+    el.classList.add("reveal");
+    revealObserver.observe(el);
+});
+
+/* LIGHTBOX */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+
+document.querySelectorAll(".gallery-grid img").forEach(img => {
+    img.addEventListener("click", () => {
+        lightbox.style.display = "flex";
+        lightboxImg.src = img.src;
+    });
+});
+
+lightbox.addEventListener("click", () => {
+    lightbox.style.display = "none";
+});
+</script>
+
+</body>
+</html>
